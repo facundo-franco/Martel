@@ -3,11 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Martel — Enterprise Agent Deployment</title>
-<meta name="description" content="Martel forward deploys into your business, maps how work actually gets done, and builds the agents that replace the manual layer. A project by Facundo Franco.">
+<title>Martel: Independent AI Agent Deployment by Facundo Franco</title>
+<meta name="description" content="An independent AI agent deployment project by Facundo Franco: map how work actually gets done, then build agents around it.">
 <meta name="author" content="Facundo Franco">
 <meta name="creator" content="Facundo Franco">
 <link rel="author" href="https://facundofranco.com">
+<link rel="canonical" href="https://www.withmartel.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Martel">
+<meta property="og:url" content="https://www.withmartel.com/">
+<meta property="og:title" content="Martel: Independent AI Agent Deployment by Facundo Franco">
+<meta property="og:description" content="An independent AI agent deployment project by Facundo Franco: map how work actually gets done, then build agents around it.">
+<meta property="og:image" content="https://www.withmartel.com/og-martel.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Martel. We go in. We build. It runs. A project by Facundo Franco.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@facundofranco_">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,7 +29,8 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Martel",
-  "description": "Enterprise Agent Deployment. A project by Facundo Franco.",
+  "url": "https://www.withmartel.com/",
+  "description": "An independent AI agent deployment project by Facundo Franco: map how work actually gets done, then build agents around it.",
   "inLanguage": "en",
   "creator": {
     "@type": "Person",
@@ -26,9 +40,16 @@
   }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* ===== FONTS ===== */
+  @font-face { font-family: 'Bebas Neue'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/bebas-neue-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/dm-mono-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/dm-mono-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/cormorant-garamond-latin-300-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300; font-display: swap; src: url('fonts/cormorant-garamond-latin-300-italic.woff2') format('woff2'); }
+
   /* ===== TOKENS ===== */
   :root {
     --black:    #0d0d0d;
@@ -98,6 +119,27 @@
     -webkit-backdrop-filter: blur(16px);
   }
 
+  nav { transition: padding 0.2s; }
+  nav.scrolled { padding-top: 14px; padding-bottom: 14px; }
+
+  .nav-toggle {
+    display: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bone);
+    background: none;
+    border: 1px solid rgba(186,117,23,0.4);
+    padding: 11px 14px;
+    cursor: pointer;
+  }
+
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; }
+
+  .text-link { color: var(--bone); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; transition: color 0.2s; }
+  .text-link:hover { color: var(--gold); }
+
   .nav-logo {
     display: flex;
     align-items: center;
@@ -135,9 +177,9 @@
   }
   .nav-wordmark .nav-name { line-height: 1; }
   .nav-byline {
-    font-size: 8px;
-    letter-spacing: 0.8px;
-    line-height: 1.7;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: 1.4;
     color: var(--ash);
     white-space: nowrap;
   }
@@ -150,8 +192,8 @@
   }
 
   .nav-links a {
-    font-size: 9px;
-    letter-spacing: 3.5px;
+    font-size: 11px;
+    letter-spacing: 2px;
     color: var(--ash);
     text-decoration: none;
     text-transform: uppercase;
@@ -171,9 +213,9 @@
   .nav-links a:hover { color: var(--bone); }
   .nav-links a:hover::after { transform: scaleX(1); }
 
-  .nav-cta {
-    font-size: 9px;
-    letter-spacing: 3px;
+  .nav-links .nav-cta {
+    font-size: 11px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--black) !important;
     background: var(--gold);
@@ -181,7 +223,7 @@
     text-decoration: none;
     transition: opacity 0.2s, transform 0.2s var(--ease-out-expo);
   }
-  .nav-cta::after { display: none; }
+  .nav-links .nav-cta::after { display: none; }
   .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
 
   /* ===== HERO ===== */
@@ -190,7 +232,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 0 52px 88px;
+    padding: 134px 52px 88px;
     position: relative;
     overflow: hidden;
   }
@@ -232,8 +274,8 @@
   }
 
   .hero-tag {
-    font-size: 9px;
-    letter-spacing: 5px;
+    font-size: 11px;
+    letter-spacing: 4px;
     color: var(--gold);
     text-transform: uppercase;
     margin-bottom: var(--s4);
@@ -243,7 +285,7 @@
 
   .hero-headline {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(76px, 11vw, 148px);
+    font-size: clamp(76px, min(11vw, 17vh), 148px);
     line-height: 0.88;
     letter-spacing: 1px;
     color: var(--bone);
@@ -277,9 +319,9 @@
     right: 52px;
     bottom: 88px;
     writing-mode: vertical-rl;
-    font-size: 8px;
-    letter-spacing: 3px;
-    color: var(--gold-dim);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
     text-transform: uppercase;
     opacity: 0;
     animation: revealFade 1s var(--ease-out-expo) 0.9s forwards;
@@ -288,8 +330,8 @@
   /* ===== BUTTONS ===== */
   .btn-primary {
     font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: 11px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--black);
     background: var(--gold);
@@ -312,8 +354,8 @@
   .btn-primary:hover { transform: translateY(-2px); }
 
   .btn-secondary {
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: 11px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--ash);
     text-decoration: none;
@@ -337,8 +379,8 @@
   }
 
   .section-tag {
-    font-size: 8px;
-    letter-spacing: 5px;
+    font-size: 11px;
+    letter-spacing: 4px;
     color: var(--gold);
     text-transform: uppercase;
     margin-bottom: var(--s3);
@@ -392,12 +434,11 @@
   .step:hover::before { transform: scaleX(1); }
 
   .step-num {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 3px;
     color: var(--gold);
     margin-bottom: var(--s3);
     display: block;
-    opacity: 0.8;
   }
 
   .step-title {
@@ -418,9 +459,9 @@
   .step-duration {
     display: inline-block;
     margin-top: var(--s3);
-    font-size: 8px;
-    letter-spacing: 2px;
-    color: var(--gold-dim);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gold);
     border: 1px solid rgba(122,78,15,0.4);
     padding: 5px 12px;
   }
@@ -457,7 +498,7 @@
     font-weight: 300;
     line-height: 1.35;
     color: var(--bone);
-    opacity: 0.28;
+    opacity: 0.55;
     transition: opacity 0.6s var(--ease-out-quart), color 0.6s var(--ease-out-quart);
     cursor: default;
     padding: 10px 0;
@@ -477,8 +518,8 @@
   }
 
   .blindspot-label {
-    font-size: 8px;
-    letter-spacing: 5px;
+    font-size: 11px;
+    letter-spacing: 3px;
     color: var(--gold);
     text-transform: uppercase;
     margin-bottom: var(--s4);
@@ -538,8 +579,8 @@
   }
 
   .why-label {
-    font-size: 8px;
-    letter-spacing: 4px;
+    font-size: 11px;
+    letter-spacing: 3px;
     color: var(--gold);
     text-transform: uppercase;
     margin-bottom: var(--s2);
@@ -566,7 +607,7 @@
   }
 
   .why-sub {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.9;
     color: var(--ash);
   }
@@ -603,8 +644,8 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 8px;
-    letter-spacing: 4px;
+    font-size: 11px;
+    letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--gold);
     margin-bottom: var(--s4);
@@ -615,12 +656,6 @@
     height: 7px;
     border-radius: 50%;
     background: var(--gold);
-    animation: pulse 2.5s ease infinite;
-  }
-  @keyframes pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(186,117,23,0.6); }
-    60%  { box-shadow: 0 0 0 8px rgba(186,117,23,0); }
-    100% { box-shadow: 0 0 0 0 rgba(186,117,23,0); }
   }
 
   .proof-name {
@@ -648,9 +683,9 @@
   }
 
   .proof-tag {
-    font-size: 8px;
-    letter-spacing: 2.5px;
-    color: var(--gold-dim);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--ash);
     border: 1px solid rgba(122,78,15,0.45);
     padding: 5px 12px;
     text-transform: uppercase;
@@ -676,9 +711,9 @@
   }
   .proof-quote-attr {
     margin-top: var(--s3);
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 2px;
-    color: var(--gold-dim);
+    color: var(--gold);
     font-style: normal;
     text-transform: uppercase;
   }
@@ -698,8 +733,8 @@
   }
 
   .cta-eyebrow {
-    font-size: 8px;
-    letter-spacing: 5px;
+    font-size: 11px;
+    letter-spacing: 4px;
     color: var(--gold);
     text-transform: uppercase;
     margin-bottom: var(--s3);
@@ -735,6 +770,15 @@
     line-height: 1.9;
   }
 
+  .cta-actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s3) var(--s4);
+  }
+
   /* ===== FOOTER ===== */
   footer {
     padding: 40px 52px;
@@ -744,15 +788,15 @@
     justify-content: space-between;
   }
   .footer-left {
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: var(--gold-dim);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--ash);
     text-transform: uppercase;
   }
   .footer-byline {
     margin-top: 6px;
-    font-size: 9px;
-    letter-spacing: 1px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
     color: var(--ash);
   }
   .footer-byline a {
@@ -765,8 +809,8 @@
     display: flex;
     align-items: center;
     gap: 32px;
-    font-size: 9px;
-    letter-spacing: 2px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
     color: var(--ash);
   }
   .footer-right a {
@@ -802,8 +846,20 @@
   .reveal-delay-3 { transition-delay: 0.24s; }
 
   /* ===== TABLET ===== */
-  @media (max-width: 900px) {
-    .nav-links { gap: 20px; }
+  @media (max-width: 1024px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 28px 52px 32px;
+      background: var(--black);
+      border-bottom: 1px solid rgba(186,117,23,0.12);
+    }
+    .nav-links.open { display: flex; }
   }
 
   /* ===== MOBILE ===== */
@@ -814,9 +870,10 @@
     }
 
     nav { padding: 16px 24px; }
-    .nav-links { display: none; }
+    .nav-links { padding: 28px 24px 32px; }
 
-    .hero { padding: 0 24px 64px; }
+    .hero { padding: 106px 24px 64px; }
+    .hero-tag { letter-spacing: 2px; }
     .hero-scroll { display: none; }
 
     .divider { margin: 0 24px; }
@@ -851,7 +908,32 @@
     .hero-headline { letter-spacing: 0; }
     .proof-card::before { height: 2px; }
   }
+
+  @media (max-width: 360px) {
+    nav { padding-left: 16px; padding-right: 16px; }
+    .nav-logo { gap: 10px; }
+    .nav-toggle { padding: 11px 8px; letter-spacing: 1px; }
+  }
+
+  /* ===== SHORT LAPTOP SCREENS ===== */
+  @media (min-width: 769px) and (max-height: 800px) {
+    .hero { padding-top: 112px; padding-bottom: 48px; }
+    .hero-tag { margin-bottom: var(--s3); }
+    .hero-headline { font-size: clamp(76px, min(11vw, 14vh), 148px); margin-bottom: var(--s4); }
+    .hero-sub { margin-bottom: var(--s4); }
+    .hero-scroll { bottom: 48px; }
+  }
+
+  /* ===== REDUCED MOTION ===== */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+    .hero-tag, .hero-headline, .hero-sub, .hero-actions, .hero-scroll { animation: none !important; opacity: 1; }
+    .reveal { opacity: 1; transform: none; }
+    .mission-line { opacity: 1; }
+  }
 </style>
+<noscript><style>.reveal { opacity: 1; transform: none; } .nav-links { display: flex !important; } .nav-toggle { display: none !important; }</style></noscript>
 </head>
 <body>
 
@@ -868,20 +950,23 @@
       <span class="nav-byline">A project by Facundo Franco</span>
     </span>
   </a>
-  <ul class="nav-links">
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#how">How It Works</a></li>
     <li><a href="#why">Why Martel</a></li>
-    <li><a href="#proof">Proof</a></li>
-    <a href="https://calendly.com/facundofn1906/30min" target="_blank" rel="noopener" class="nav-cta">Book a Call</a>
+    <li><a href="#proof">Prototype</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
   </ul>
 </nav>
+
+<main>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-slash"></div>
 
-  <p class="hero-tag">Enterprise Agent Deployment &middot; Est. 2026</p>
+  <p class="hero-tag">Independent AI Agent Deployment <span style="white-space:nowrap">&middot; Est. 2026</span></p>
 
   <h1 class="hero-headline">
     We Go In.<br>
@@ -890,15 +975,15 @@
   </h1>
 
   <p class="hero-sub">
-    Most companies know they need AI inside their operations.<br>
-    <strong>Nobody knows where to start.</strong><br><br>
-    We forward deploy into your business, map how work actually gets done,
-    and build the agents that replace the manual layer. No generic software.
-    No 18-month timelines. Production ready.
+    Many companies know they need AI inside their operations.<br>
+    <strong>Few know where to start.</strong><br><br>
+    Martel is an independent approach to AI agent deployment: go inside the
+    business, map how work actually gets done, and build agents for the
+    manual layer.
   </p>
 
   <div class="hero-actions">
-     <a href="https://calendly.com/facundofn1906/30min" target="_blank" rel="noopener" class="btn-primary">Book a Call</a>
+     <a href="#contact" class="btn-primary">Get in Touch</a>
     <a href="#how" class="btn-secondary">How It Works &rarr;</a>
   </div>
 
@@ -916,20 +1001,20 @@
     <div class="step reveal">
       <span class="step-num">01 &middot;</span>
       <h3 class="step-title">Forward Deploy</h3>
-      <p class="step-body">We embed inside your organization. Not on a call. Inside. We map every workflow, every handoff, every place where people spend time gathering and reconciling data instead of making decisions.</p>
-       <span class="step-duration">2 to 4 Weeks</span>
+      <p class="step-body">Start inside the organization, not on a call. Map every workflow, every handoff, every place where people spend time gathering and reconciling data instead of making decisions.</p>
+       <span class="step-duration">Estimated 2 to 4 Weeks</span>
     </div>
     <div class="step reveal reveal-delay-1">
       <span class="step-num">02 &middot;</span>
       <h3 class="step-title">Architect</h3>
-      <p class="step-body">We design the agent layer specific to how your business actually operates. Not a template. Not a demo. A system built around your stack, your processes, and your people.</p>
-      <span class="step-duration">1 to 2 Weeks</span>
+      <p class="step-body">Design an agent layer specific to how the business actually operates. Not a template. A system built around its stack, its processes, and its people.</p>
+      <span class="step-duration">Estimated 1 to 2 Weeks</span>
     </div>
     <div class="step reveal reveal-delay-2">
       <span class="step-num">03 &middot;</span>
       <h3 class="step-title">Build &amp; Deploy</h3>
-      <p class="step-body">We build, test, and deploy agents into your existing systems. No migration required. The agents connect to what you already use and start replacing the manual work immediately.</p>
-     <span class="step-duration">4 to 12 Weeks</span>
+      <p class="step-body">Build, test, and deploy agents into existing systems. They connect to the tools already in use and take on manual work step by step, with people approving what matters.</p>
+     <span class="step-duration">Estimated 4 to 12 Weeks</span>
     </div>
   </div>
 </section>
@@ -958,14 +1043,14 @@
     </p>
 
     <p class="blindspot-body">
-      Automation software ranks your work by cost and impact, then cuts what
+      Ranking work by cost and impact makes it easy to cut what
       looks inefficient. The trouble is the <span class="key">informal checks
       holding a process together</span> read as pure drag on that chart.
       Right up until they are gone and something breaks a month later.
     </p>
     <p class="blindspot-body">
-      We work inside long enough to see what the org chart does not.
-      Then we automate what should be automated and leave what should not.
+      The point of going inside is to see what the org chart does not show.
+      Then automate what should be automated and leave what should not.
     </p>
   </div>
 </section>
@@ -977,24 +1062,24 @@
 
   <div class="why-grid">
     <div class="why-item reveal">
-      <p class="why-label">No Generic Software</p>
-      <p class="why-text">Every agent is built for your specific operations. What works for a $4B manufacturer does not work for a 40-person SaaS company.</p>
-      <p class="why-sub">We build custom. You own what we build. No vendor lock-in, no recurring license for something that half-fits.</p>
+      <p class="why-label">Built Around the Work</p>
+      <p class="why-text">Every agent should be designed for one specific operation. What works for a manufacturer does not work for a software company.</p>
+      <p class="why-sub">Custom systems, connected to the tools the business already uses.</p>
     </div>
     <div class="why-item reveal reveal-delay-1">
-      <p class="why-label">No 18-Month Timelines</p>
-      <p class="why-text">We move fast because we go in first. Understanding the operation before writing a line of code cuts delivery time in half.</p>
-      <p class="why-sub">First agents in production within weeks. Measurable results before the quarter ends.</p>
+      <p class="why-label">Understand First</p>
+      <p class="why-text">Understanding the operation before writing a line of code is how you avoid building the wrong thing.</p>
+      <p class="why-sub">Start with one workflow, prove it holds, then expand. Timelines stay estimates until the mapping is done.</p>
     </div>
     <div class="why-item reveal">
-      <p class="why-label">Production Ready</p>
-      <p class="why-text">We do not hand you a demo. We build systems that run in your environment, handle edge cases, and do not break at 2am.</p>
-      <p class="why-sub">Guardrails, error handling, human-in-the-loop checkpoints. Built for real operations, not controlled environments.</p>
+      <p class="why-label">Built to Hold</p>
+      <p class="why-text">An agent has to handle edge cases and fail safely, not just perform when someone is watching.</p>
+      <p class="why-sub">Designed with guardrails, error handling, and human checkpoints.</p>
     </div>
     <div class="why-item reveal reveal-delay-1">
       <p class="why-label">The Operator Layer</p>
-<p class="why-text">The judgment to know which work to automate, which to leave alone, and why, then the engineering to build it so it actually holds. Most people have one or the other. The operator does both.</p>
-      <p class="why-sub">That judgment is what Martel provides. We have done the deployment work. We know where agents break and how to stop it.</p>
+      <p class="why-text">The judgment to know which work to automate, which to leave alone, and why, then the engineering to build it so it actually holds. The operator does both.</p>
+      <p class="why-sub">I developed that judgment by building: first Sella, an e-commerce assistant prototype, then <a class="text-link" href="https://www.scouthalo.com" target="_blank" rel="noopener">ScoutHalo</a>, an AI place search product that is live today.</p>
     </div>
   </div>
 </section>
@@ -1003,32 +1088,31 @@
 
 <!-- PROOF -->
 <section class="proof" id="proof">
-  <p class="section-tag">Proof</p>
-  <h2 class="section-title">Running In Production.<br>Right Now.</h2>
+  <p class="section-tag">Prototype</p>
+  <h2 class="section-title">Built To Learn.<br>Open To Try.</h2>
 
   <div class="proof-card reveal">
     <div class="proof-body">
-      <span class="proof-status"><span class="proof-dot"></span>Live</span>
-      <h3 class="proof-name">WhatsApp Sales Agent</h3>
+      <span class="proof-status"><span class="proof-dot"></span>Functional Prototype</span>
+      <h3 class="proof-name">Sella: AI Sales Assistant</h3>
       <p class="proof-desc">
-        A sales agent that turns high-intent WhatsApp conversations into
-        purchases automatically. Built for e-commerce, deployed and handling
-        real conversations. Not a demo, not a mockup. Open it and try it.
+        A working prototype by Facundo Franco, built in 2026. It recommends
+        products from a demo catalog and leads to a simulated checkout.
+        It was not commercially deployed.
       </p>
       <div class="proof-stack">
         <span class="proof-tag">Claude API</span>
         <span class="proof-tag">Node.js</span>
         <span class="proof-tag">Express</span>
-        <span class="proof-tag">In Production</span>
       </div>
-      <a href="https://whatsapp-sales.vercel.app" target="_blank" class="btn-primary">See It Live &rarr;</a>
+      <a href="https://www.sellahq.com/" target="_blank" rel="noopener" class="btn-primary">Try the Prototype &rarr;</a>
     </div>
     <div class="proof-side">
       <p class="proof-quote">
-        "We do not hand you a demo. We build systems that run in your
-        environment and do not break at 2am."
+        WhatsApp, real store catalogs, and payments were planned, not built.
+        Development ended in June 2026.
       </p>
-      <p class="proof-quote-attr">The Martel Standard</p>
+      <p class="proof-quote-attr">Project Status</p>
     </div>
   </div>
 </section>
@@ -1037,24 +1121,27 @@
 
 <!-- CTA -->
 <section class="cta-section" id="contact">
-  <p class="cta-eyebrow">Ready to Deploy</p>
+  <p class="cta-eyebrow">Get in Touch</p>
   <h2 class="cta-headline reveal">Start With<br><span style="color:var(--gold)">The Audit.</span></h2>
-  <p class="cta-sub reveal">We embed. We map. We show you exactly what to build and what it is worth.<br>No commitment beyond the first conversation.</p>
-  <div class="reveal">
-   <a href="https://calendly.com/facundofn1906/30min" target="_blank" rel="noopener" class="btn-primary">Book a Discovery Call</a>
+  <p class="cta-sub reveal">Tell me how the work gets done today and where it breaks.<br>I will tell you honestly whether an agent would help.</p>
+  <div class="cta-actions reveal">
+    <a href="mailto:facundo@withmartel.com" class="btn-primary">Email Me</a>
+    <a href="https://calendly.com/facundofn1906/30min" target="_blank" rel="noopener" class="btn-secondary">Book 30 Minutes &rarr;</a>
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
   <div>
-    <p class="footer-left">Enterprise Agent Deployment &middot; 2026</p>
+    <p class="footer-left">Independent AI Agent Deployment &middot; 2026</p>
     <p class="footer-byline">A project by <a href="https://facundofranco.com" target="_blank" rel="noopener">Facundo Franco</a></p>
   </div>
   <div class="footer-right">
-    <a href="https://x.com/martel_ai" target="_blank">X</a>
-    <a href="https://instagram.com/martelhq" target="_blank">Instagram</a>
-    <a href="https://linkedin.com/company/martelai" target="_blank">LinkedIn</a>
+    <a href="https://x.com/martel_ai" target="_blank" rel="noopener">X</a>
+    <a href="https://instagram.com/martelhq" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://linkedin.com/company/martelai" target="_blank" rel="noopener">LinkedIn</a>
     <a href="mailto:facundo@withmartel.com">Contact</a>
   </div>
 </footer>
@@ -1063,7 +1150,7 @@
   // ---- Mission line cycling ----
   const lines = document.querySelectorAll('.mission-line:not(.gold-line)');
   let current = 0;
-  setInterval(() => {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
     lines[current].classList.remove('active');
     current = (current + 1) % lines.length;
     lines[current].classList.add('active');
@@ -1083,16 +1170,23 @@
 
   // ---- Subtle nav shrink on scroll ----
   const nav = document.querySelector('nav');
-  let lastY = 0;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (y > 60) {
-      nav.style.padding = '14px 52px';
-    } else {
-      nav.style.padding = '22px 52px';
-    }
-    lastY = y;
-  }, { passive: true });
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ---- Mobile menu ----
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('nav-links');
+  const setMenu = (open) => {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? 'Close' : 'Menu';
+  };
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
+  });
 </script>
 
 </body>
