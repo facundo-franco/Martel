@@ -137,6 +137,10 @@
 
   a:focus-visible, button:focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; }
 
+  /* larger tap areas, no visual change */
+  .nav-links a:not(.nav-cta), .footer-byline a, .footer-right a, .text-link { padding-top: 6px; padding-bottom: 6px; }
+  .btn-secondary { padding: 6px 0; margin: -6px 0; }
+
   .text-link { color: var(--bone); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; transition: color 0.2s; }
   .text-link:hover { color: var(--gold); }
 
@@ -203,7 +207,7 @@
   .nav-links a::after {
     content: '';
     position: absolute;
-    bottom: -3px; left: 0; right: 0;
+    bottom: 3px; left: 0; right: 0;
     height: 1px;
     background: var(--gold);
     transform: scaleX(0);
@@ -763,6 +767,7 @@
   }
 
   .cta-sub {
+    text-wrap: balance;
     font-size: 12px;
     color: var(--ash);
     margin-bottom: var(--s5);
@@ -847,6 +852,7 @@
 
   /* ===== TABLET ===== */
   @media (max-width: 1024px) {
+    .steps { grid-template-columns: 1fr; }
     .nav-toggle { display: block; }
     .nav-links {
       display: none;
@@ -1063,7 +1069,7 @@
   <div class="why-grid">
     <div class="why-item reveal">
       <p class="why-label">Built Around the Work</p>
-      <p class="why-text">Every agent should be designed for one specific operation. What works for a manufacturer does not work for a software company.</p>
+      <p class="why-text">Every agent should be designed for one specific operation. What works for a manufacturer rarely fits a software company.</p>
       <p class="why-sub">Custom systems, connected to the tools the business already uses.</p>
     </div>
     <div class="why-item reveal reveal-delay-1">
